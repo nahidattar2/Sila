@@ -175,8 +175,9 @@ const TRICKS={
  10:["Add a zero","Just put a 0 at the end: 10 × 7 = <b>70</b>.","10 × 10 = 100 — the biggest one!"]
 };
 // ---------- storage ----------
-let S={stars:{},facts:{},mode:'type'};
+let S={stars:{},facts:{},mode:'type',best:{}};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem('sila610')||'{}'))}catch(e){}
+S.best=S.best||{};
 function save(){try{localStorage.setItem('sila610',JSON.stringify(S))}catch(e){}}
 const fk=(a,b)=>Math.min(a,b)+'x'+Math.max(a,b);
 function rec(a,b,ok){const k=fk(a,b);const f=S.facts[k]||{s:0,n:0};f.n++;f.s=ok?Math.min(3,f.s+1):0;S.facts[k]=f;}
@@ -223,9 +224,9 @@ function hintFor(q){
  return `Count by ${big}s, ${small} times`;}
 // ---------- home ----------
 function home(){
- const tb=[1,2,3,4,5,6,7,8,9,10].map(n=>{const st=bestStars([1,2,3,4].flatMap(l=>[`t${n}l${l}`,`t${n}l${l}c`]));
+ const tb=[1,2,3,4,5,6,7,8,9,10].map(n=>{const st=Math.max(S.best[n+'type']||0,S.best[n+'choice']||0);
    return `<button class="tbtn" style="background:${COL[n]};box-shadow:0 5px 0 ${COL[n]}99" onclick="tablePage(${n})">
-   <span class="x">${n}×</span><span class="lbl">times table</span><span class="st">★ ${st}/24</span></button>`}).join('');
+   <span class="x">${n}×</span><span class="lbl">times table</span><span class="st">🔥 ${st}</span></button>`}).join('');
  app.innerHTML=`<h1>Sila's <span>Times Tables</span></h1>
  <p class="sub">All the times tables 1 to 10 — learn them, then play! 🚀</p>
  <div class="card">
@@ -249,9 +250,9 @@ function tablePage(n){
  const st=m=>bestStars([1,2,3,4].map(l=>`t${n}l${l}${m}`));
  app.innerHTML=topBar(`${n} times table`,'home()')+`<div class="card"><div class="three">
  <button style="background:${COL[n]}" onclick="learn(${n})"><span class="ic">🎬</span><span>Learn the table<small>See the whole table with the answers</small></span></button>
- <button style="background:#2b2350" onclick="S.mode='type';save();levelsPage(${n})"><span class="ic">✏️</span><span>Type the answer<small>Write the answer yourself</small></span><span class="stars">★ ${st('')}/12</span></button>
- <button style="background:#e94f8a" onclick="S.mode='choice';save();levelsPage(${n})"><span class="ic">🔘</span><span>Choose the answer<small>Pick 1 of 4 answers</small></span><span class="stars">★ ${st('c')}/12</span></button>
- </div><div class="note">⭐ First learn the table, then choose the answer, then type it.</div></div>`;
+ <button style="background:#2b2350" onclick="startEndless(${n},'type')"><span class="ic">✏️</span><span>Type the answer<small>Write the answer yourself</small></span><span class="stars">🔥 ${S.best[n+'type']||0}</span></button>
+ <button style="background:#e94f8a" onclick="startEndless(${n},'choice')"><span class="ic">🔘</span><span>Choose the answer<small>Pick 1 of 4 answers</small></span><span class="stars">🔥 ${S.best[n+'choice']||0}</span></button>
+ </div><div class="note">⭐ First learn the table, then choose the answer, then type it. 🔥 = your best run of right answers in a row.</div></div>`;
  scrollTo(0,0);}
 function levelsPage(n){
  const L=[[1,'In order',`${n}×1, ${n}×2 … ${n}×10, with help`],[2,'Shuffled','All facts mixed and turned around'],[3,'Missing number',`${n} × ? = ${n*8}`],[4,'Speed round','How many in 60 seconds?']];
@@ -273,8 +274,8 @@ function learn(n){
  <div class="lt">${rows}</div>
  <div class="owl"><div class="em">🦉</div><div class="bub"><b style="color:${c}">Trick: ${T[0]}</b><br>${T[1]}<br>${T[2]}</div></div>
  <div class="three" style="margin-top:14px">
- <button style="background:#2b2350" onclick="S.mode='type';save();levelsPage(${n})"><span class="ic">✏️</span><span>Type the answer</span></button>
- <button style="background:#e94f8a" onclick="S.mode='choice';save();levelsPage(${n})"><span class="ic">🔘</span><span>Choose the answer</span></button></div></div>`;
+ <button style="background:#2b2350" onclick="startEndless(${n},'type')"><span class="ic">✏️</span><span>Type the answer</span></button>
+ <button style="background:#e94f8a" onclick="startEndless(${n},'choice')"><span class="ic">🔘</span><span>Choose the answer</span></button></div></div>`;
  scrollTo(0,0);}
 function stopLearn(){}
 function cover(h,n){$('rows').classList.toggle('hidden',h);$('rows').querySelectorAll('.row').forEach(r=>r.classList.remove('shown'));
@@ -333,6 +334,13 @@ function startTable(n,l){
  G={key:sk(`t${n}l${l}`),title:`${n}s · Level ${l}`,color:COL[n],q:qs,i:0,miss:new Set(),wrong:[],peekT:n,ladder:l===1,speed:l===4,n,back:`levelsPage(${n})`,next:l<4?()=>startTable(n,l+1):null};
  if(G.speed){G.gen=()=>{const k=rnd([2,3,4,5,6,7,8,9,10,6,7,8,9]);return Math.random()<.25?miss(n,k):mul(n,k,Math.random()<.5)};G.q=[G.gen()];G.score=0;G.end=Date.now()+60000;}
  play();}
+function startEndless(n,mode){
+ S.mode=mode;save();let last=-1;
+ const gen=()=>{const w=[];for(let k=1;k<=10;k++){if(k===last)continue;const f=S.facts[fk(n,k)];let wt=f?Math.max(1,4-f.s):3;if(k>=6&&n>=2)wt+=1;for(let i=0;i<wt;i++)w.push(k)}
+  const k=rnd(w);last=k;const r=Math.random();return r<.15&&k>=2?miss(n,k):mul(n,k,r<.45)};
+ G={endless:true,key:'e'+n+mode,title:`${n}s · ${mode==='choice'?'Choose 🔘':'Type ✏️'}`,color:COL[n],n,gen,q:[gen(),gen(),gen()],i:0,miss:new Set(),wrong:[],score:0,streak:0,back:`endEndless(${n})`};
+ play();}
+function endEndless(n){if(G&&G.endless){const k=n+S.mode;if((G.bestRun||0)>(S.best[k]||0))S.best[k]=G.bestRun;save()}tablePage(n);}
 function startDiv(k){
  let qs; if(k==='m'){qs=[];[2,3,4,5,6,7,8,9,10].forEach(n=>qs.push(...shuffle([2,3,4,5,6,7,8,9,10]).slice(0,2).map(b=>dv(n,b))));qs=shuffle(qs).slice(0,16);}
  else{const n=+k;qs=shuffle([1,2,3,4,5,6,7,8,9,10].map(b=>dv(n,b)));}
@@ -356,11 +364,11 @@ function play(){typed='';locked=false;retype=false;used=false;render();}
 function cur(){return G.q[G.i]}
 function render(){
  const q=cur(), done=G.speed?0:G.i, total=G.speed?0:G.q.length;
- const pct=G.speed?Math.max(0,(G.end-Date.now())/600):done/total*100;
+ const pct=G.endless?0:G.speed?Math.max(0,(G.end-Date.now())/600):done/total*100;
  const lad=G.ladder?`<div class="ladder">${G.q.slice(0,G.i).map(x=>`<span style="color:${G.color}">${x.a*x.b}</span>`).join('')}</div>`:'';
  app.innerHTML=topBar(G.title,`quit()`)+`<div class="card">
- <div class="qinfo"><span>${G.speed?`Score: <b style="color:${G.color}">${G.score}</b>`:`Question ${Math.min(done+1,total)} of ${total}`}</span>${G.speed?`<span class="timer" id="tm" style="color:${G.color}"></span>`:`<span>${G.miss.size?'🔁 '+G.miss.size+' to practise':'✨'}</span>`}</div>
- <div class="bar"><i id="bar" style="width:${pct}%;background:${G.color}"></i></div>${lad}
+ ${G.endless?`<div class="qinfo" style="font-size:20px"><span>✅ <b style="color:${G.color}">${G.score}</b> right</span><span>🔥 <b style="color:#e9590c">${G.streak}</b> in a row</span></div><div style="height:12px"></div>`:`<div class="qinfo"><span>${G.speed?`Score: <b style="color:${G.color}">${G.score}</b>`:`Question ${Math.min(done+1,total)} of ${total}`}</span>${G.speed?`<span class="timer" id="tm" style="color:${G.color}"></span>`:`<span>${G.miss.size?'🔁 '+G.miss.size+' to practise':'✨'}</span>`}</div>
+ <div class="bar"><i id="bar" style="width:${pct}%;background:${G.color}"></i></div>`}${lad}
  ${G.n?`<span class="qchip" style="background:${G.color}">${['','Ones','Twos','Threes','Fours','Fives','Sixes','Sevens','Eights','Nines','Tens'][G.n]}</span>`:''}<div class="q" id="q" style="color:${G.color}"><span style="color:var(--ink)">${qText(q)}</span></div>
  <div class="fb" id="fb"></div>
  ${S.mode==='choice'?`<div class="opts">${(q.opts=q.opts||makeOpts(q)).map(v=>`<button class="opt" data-v="${v}" onclick="choose(${v})">${v}</button>`).join('')}</div>`:`<div class="pad">${[1,2,3,4,5,6,7,8,9].map(d=>`<button class="key" onclick="key('${d}')">${d}</button>`).join('')}
@@ -388,18 +396,21 @@ function check(){
   locked=true;fb.className='fb ok';fb.innerHTML=rnd(['Great! 🎉','Yes! ⭐','Super! 🌟','Well done! 👏','Correct! 💜']);
   $('ansbox').style.color='var(--good)';$('q').classList.add('pop');
   if(G.speed)G.score++;
+  if(G.endless){if(!q.rep&&!used){G.score++;G.streak++;G.bestRun=Math.max(G.bestRun||0,G.streak);if(G.streak>(S.best[G.n+S.mode]||0)){S.best[G.n+S.mode]=G.streak;save()}}}
   if(S.mode==='choice')$('ansbox').innerHTML=ans;
-  setTimeout(next,G.speed?350:700);
+  setTimeout(next,G.speed?350:G.endless?600:700);
  }else{
   rec(q.fa,q.fb,false);
   if(!q.rep){G.miss.add(G.i+':'+q.a+'x'+q.b);G.wrong.push(q)}
   fb.className='fb no';fb.innerHTML=`<span class="fact">${qFact(q)}</span>Type the answer to remember it`;
   $('q').classList.add('shake');typed='';drawBox();retype=true;
-  if(!G.speed){const c1=Object.assign({},q,{rep:true,opts:null});const c2=Object.assign({},q,{rep:true,opts:null});
+  if(G.endless){G.streak=0;while(G.q.length<G.i+8)G.q.push(G.gen());G.q.splice(G.i+3,0,Object.assign({},q,{rep:true,opts:null}));G.q.splice(G.i+7,0,Object.assign({},q,{rep:true,opts:null}));}
+  else if(!G.speed){const c1=Object.assign({},q,{rep:true,opts:null});const c2=Object.assign({},q,{rep:true,opts:null});
    G.q.splice(Math.min(G.q.length,G.i+3),0,c1);G.q.push(c2);}
  }}
 function next(){
  if(G.speed){if(Date.now()>=G.end)return finish();G.q.push(G.gen());G.i++;typed='';locked=false;retype=false;used=false;render();return}
+ if(G.endless){G.i++;while(G.q.length<G.i+2)G.q.push(G.gen());typed='';locked=false;retype=false;used=false;render();return}
  G.i++; if(G.i>=G.q.length)return finish(); typed='';locked=false;retype=false;used=false;render();}
 function showHint(){const q=cur();used=true;$('fb').className='fb';$('fb').innerHTML='💡 '+hintFor(q);}
 function peek(){const q=cur();used=true;const n=G.peekT||(q.t==='div'?q.a:Math.max(q.a,q.b)>=6?Math.max(q.a,q.b):Math.max(q.a,q.b));
