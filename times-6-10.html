@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Sila's Times Tables 6 to 10</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff7ec;--ink:#2b2350;--muted:#6f6990;--card:#fff;--soft:#f4f0ff;
+  --c6:#13a594;--c7:#7c4dff;--c8:#e94f8a;--c9:#e98a10;--c10:#2f6fe0;--good:#1f9d55;--bad:#e0484f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Baloo 2",system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;
+  display:flex;justify-content:center;
+  background-image:radial-gradient(circle at 8% 8%,#ffe1ef 0 90px,transparent 91px),
+  radial-gradient(circle at 95% 25%,#e3f7ff 0 120px,transparent 121px),
+  radial-gradient(circle at 90% 95%,#fff0c2 0 100px,transparent 101px)}
+.wrap{width:100%;max-width:640px;padding:16px 16px 40px}
+h1{font-size:34px;line-height:1.1;margin:10px 0 2px;text-align:center}
+h1 span{color:var(--c8)}
+h2{font-size:21px;margin:22px 4px 10px}
+.sub{text-align:center;color:var(--muted);margin:0 0 14px;font-size:17px}
+.card{background:var(--card);border-radius:26px;padding:18px;box-shadow:0 8px 0 #eadff7,0 12px 30px rgba(60,40,120,.08)}
+button{font:inherit;cursor:pointer}
+.tgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media(max-width:440px){.tgrid{grid-template-columns:repeat(3,1fr)}}
+.tbtn{border:none;border-radius:22px;padding:12px 4px 10px;color:#fff;display:flex;flex-direction:column;align-items:center;gap:0;transition:transform .1s}
+.tbtn:active,.mbtn:active,.lvl:active,.key:active{transform:translateY(3px)}
+.tbtn .x{font-size:36px;font-weight:800;line-height:1}
+.tbtn .lbl{font-size:13px}
+.tbtn .st{font-size:12px;background:rgba(255,255,255,.3);border-radius:10px;padding:0 8px;margin-top:4px}
+.mix{display:grid;gap:12px}
+.mbtn{display:flex;align-items:center;gap:14px;border:none;border-radius:22px;padding:14px 18px;color:#fff;text-align:left;transition:transform .1s}
+.mbtn .ic{font-size:32px;line-height:1;width:40px;text-align:center}
+.mbtn .t{flex:1;font-size:21px;font-weight:800;line-height:1.1}
+.mbtn .t small{display:block;font-weight:500;font-size:14px}
+.note{background:#fff3c9;border-radius:18px;padding:12px 16px;font-size:16px;margin-top:14px;line-height:1.35}
+.note b{color:#8a4b00}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.back{border:none;background:#fff;border-radius:16px;padding:6px 14px;font-weight:700;color:var(--ink);box-shadow:0 3px 0 #e6dcf5}
+.top .ttl{flex:1;font-size:24px;font-weight:800;text-align:center;line-height:1.1}
+.top .sp{width:72px}
+.levels{display:grid;gap:10px}
+.lvl{display:flex;align-items:center;gap:12px;border:none;border-radius:18px;padding:12px 14px;font-size:19px;color:var(--ink);background:var(--soft);text-align:left;transition:transform .1s;width:100%}
+.lvl .n{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;flex:none}
+.lvl .t{flex:1;line-height:1.15;font-weight:700}
+.lvl .t small{display:block;color:var(--muted);font-size:14px;font-weight:500}
+.stars{font-size:18px;letter-spacing:1px;white-space:nowrap}
+.big{display:block;width:100%;border:none;border-radius:20px;padding:14px;color:#fff;font-size:22px;font-weight:800;margin-top:14px;box-shadow:0 5px 0 rgba(0,0,0,.15)}
+/* learn */
+.rows{display:grid;gap:6px}
+.row{display:flex;align-items:center;gap:10px;border-radius:16px;padding:6px 14px;font-size:28px;font-weight:800;background:#f7f5fc;border:2px solid transparent;width:100%;color:var(--ink);text-align:left}
+.row .eq{flex:1}
+.row .ans{min-width:64px;text-align:right}
+.row .tag{font-size:13px;font-weight:700;border-radius:10px;padding:0 8px;white-space:nowrap}
+.row.new{background:#fff;border-color:currentColor}
+.tag.k{background:#e8f6ee;color:#1f7a45}
+.tag.nw{background:#fff0c2;color:#8a4b00}
+.hidden .ans{color:transparent;background:#e7e2f3;border-radius:10px}
+.hidden .row.shown .ans{color:inherit;background:none}
+.tog{display:flex;gap:8px;margin:12px 0}
+.tog button{flex:1;border:none;border-radius:16px;padding:10px;font-weight:800;font-size:16px;background:var(--soft);color:var(--ink)}
+.tog button.on{color:#fff}
+.trick{border-radius:18px;padding:12px 16px;margin-top:12px;font-size:17px;line-height:1.4;background:#f1fbf9}
+.trick h3{margin:0 0 4px;font-size:19px}
+.count{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.count span{border-radius:12px;padding:2px 10px;font-weight:800;font-size:19px;background:#fff;border:2px solid currentColor}
+/* quiz */
+.bar{height:12px;border-radius:8px;background:#ece6f7;overflow:hidden;margin:4px 0 10px}
+.bar i{display:block;height:100%;border-radius:8px;transition:width .3s}
+.qinfo{display:flex;justify-content:space-between;color:var(--muted);font-size:16px;font-weight:700}
+.ladder{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;min-height:34px;margin:6px 0}
+.ladder span{border-radius:10px;padding:0 9px;font-weight:800;font-size:18px;background:#f4f0ff}
+.q{font-size:54px;font-weight:800;text-align:center;line-height:1.1;margin:10px 0 6px;letter-spacing:1px}
+.q .box{display:inline-block;min-width:92px;border-bottom:5px solid currentColor;padding:0 6px;border-radius:4px}
+.fb{min-height:62px;text-align:center;font-size:20px;font-weight:700;line-height:1.25;padding:4px}
+.fb.ok{color:var(--good)} .fb.no{color:var(--bad)}
+.fb .fact{font-size:30px;font-weight:800;display:block}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;max-width:380px;margin:0 auto}
+.key{border:none;border-radius:18px;height:62px;font-size:30px;font-weight:800;background:#f4f0ff;color:var(--ink);box-shadow:0 4px 0 #ddd3f2;transition:transform .08s}
+.key.go{color:#fff}
+.tools{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.tools button{border:none;border-radius:14px;padding:6px 14px;font-weight:700;font-size:16px;background:#fff;color:var(--ink);box-shadow:0 3px 0 #e6dcf5}
+.timer{font-size:22px;font-weight:800}
+.chips{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.chip{border:3px solid #e3dcf3;border-radius:16px;padding:8px 0;font-size:26px;font-weight:800;background:#fff;color:var(--ink)}
+.chip.on{color:#fff;border-color:transparent}
+.res{text-align:center}
+.res .bigstars{font-size:52px;letter-spacing:6px;margin:6px 0}
+.res .msg{font-size:26px;font-weight:800}
+.res ul{text-align:left;font-size:20px;font-weight:700;background:#fff5f5;border-radius:16px;padding:10px 10px 10px 34px;margin:12px 0}
+/* map */
+.map{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;font-weight:800;font-size:15px}
+.map div{aspect-ratio:1;display:grid;place-items:center;border-radius:7px}
+.map .h{background:none;color:var(--muted);font-size:16px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:14px;font-weight:700;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px}
+.overlay{position:fixed;inset:0;background:rgba(30,20,60,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+.overlay .card{max-width:420px;width:100%;max-height:90vh;overflow:auto}
+.overlay .row{font-size:24px;padding:3px 12px}
+.pop{animation:pop .35s}
+@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+.shake{animation:sh .35s}
+@keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const COL={0:'#5b6b8c',1:'#13a594',2:'#2f6fe0',3:'#6c3fe0',4:'#d94b86',5:'#d98a10',6:'#13a594',7:'#7c4dff',8:'#e94f8a',9:'#e98a10',10:'#2f6fe0'};
+const PINK='#e94f8a', PURPLE='#7c4dff', TEAL='#13a594', ORANGE='#e98a10', BLUE='#2f6fe0', RED='#d6453d';
+const TRICKS={
+ 6:["5 and 1 more","6 × is 5 × plus one more group.<br>6 × 7 = 35 + 7 = <b>42</b>","Even numbers keep their last digit: 6 × 4 = 2<b>4</b>, 6 × 6 = 3<b>6</b>, 6 × 8 = 4<b>8</b>."],
+ 7:["Only 4 new facts!","You already know 7 × 1 to 7 × 6 by turning them around (6 × 7 = 42).","Remember <b>5, 6, 7, 8</b> → 56 = 7 × 8.<br>New: 7 × 7 = 49, 7 × 8 = 56, 7 × 9 = 63, 7 × 10 = 70."],
+ 8:["Double, double, double","8 × 6: 6 → 12 → 24 → <b>48</b>.","The answers end in 8, 6, 4, 2, 0 … again and again."],
+ 9:["Finger trick","Hold up 10 fingers. For 9 × 7 fold down finger 7: 6 fingers on the left, 3 on the right → <b>63</b>.","The tens digit is one less, and the two digits add to 9: 9 × 8 → 7 and 2 → <b>72</b>."],
+ 10:["Add a zero","Just put a 0 at the end: 10 × 7 = <b>70</b>.","10 × 10 = 100 — the biggest one!"]
+};
+// ---------- storage ----------
+let S={stars:{},facts:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('sila610')||'{}'))}catch(e){}
+function save(){try{localStorage.setItem('sila610',JSON.stringify(S))}catch(e){}}
+const fk=(a,b)=>Math.min(a,b)+'x'+Math.max(a,b);
+function rec(a,b,ok){const k=fk(a,b);const f=S.facts[k]||{s:0,n:0};f.n++;f.s=ok?Math.min(3,f.s+1):0;S.facts[k]=f;}
+const starStr=n=>'★'.repeat(n||0)+'☆'.repeat(3-(n||0));
+function bestStars(keys){return keys.reduce((t,k)=>t+(S.stars[k]||0),0)}
+// ---------- helpers ----------
+const $=id=>document.getElementById(id);
+const app=$('app');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function mul(a,b,turn){return turn?{t:'mul',a:b,b:a,fa:a,fb:b}:{t:'mul',a,b,fa:a,fb:b}}
+function miss(n,k){return Math.random()<.5?{t:'miss1',a:n,b:k,fa:n,fb:k}:{t:'miss2',a:k,b:n,fa:n,fb:k}}
+function dv(n,k){return {t:'div',a:n,b:k,fa:n,fb:k}}
+function qText(q){const B='<span class="box" id="ansbox">&nbsp;</span>';
+ if(q.t==='mul')return `${q.a} × ${q.b} = ${B}`;
+ if(q.t==='miss1')return `${q.a} × ${B} = ${q.a*q.b}`;
+ if(q.t==='miss2')return `${B} × ${q.b} = ${q.a*q.b}`;
+ if(q.t==='div')return `${q.a*q.b} ÷ ${q.a} = ${B}`;}
+function qAns(q){if(q.t==='mul')return q.a*q.b; if(q.t==='miss1')return q.b; if(q.t==='miss2')return q.a; return q.b;}
+function qFact(q){const p=q.a*q.b;
+ if(q.t==='div')return `${p} ÷ ${q.a} = ${q.b}<small style="display:block;font-size:17px">because ${q.a} × ${q.b} = ${p}</small>`;
+ return `${q.a} × ${q.b} = ${p}`;}
+function hintFor(q){
+ if(q.t==='div')return `Think: ${q.a} × ? = ${q.a*q.b}`;
+ if(q.t==='miss1')return `Count by ${q.a}s until you reach ${q.a*q.b}`;
+ if(q.t==='miss2')return `Count by ${q.b}s until you reach ${q.a*q.b}`;
+ const big=Math.max(q.a,q.b), small=Math.min(q.a,q.b);
+ if(small===10||big===10)return 'Put a 0 at the end!';
+ if(big===9||small===9){const o=big===9?small:big;return `9 × ${o}: tens digit is ${o-1}, digits add to 9`}
+ if(small===6||big===6){const o=small===6?big:small;return `5 × ${o} = ${5*o}, then add ${o}`}
+ if(big===8||small===8){const o=big===8?small:big;return `Double ${o} three times: ${o} → ${o*2} → ${o*4} → …`}
+ return `Count by ${big}s, ${small} times`;}
+// ---------- home ----------
+function home(){
+ const tb=[6,7,8,9,10].map(n=>{const st=bestStars([1,2,3,4].map(l=>`t${n}l${l}`));
+   return `<button class="tbtn" style="background:${COL[n]};box-shadow:0 5px 0 ${COL[n]}99" onclick="tablePage(${n})">
+   <span class="x">${n}×</span><span class="lbl">times table</span><span class="st">★ ${st}/12</span></button>`}).join('');
+ app.innerHTML=`<h1>Sila's <span>Times Tables</span></h1>
+ <p class="sub">6, 7, 8, 9 and 10 — learn them, then play! 🚀</p>
+ <div class="card">
+  <h2 style="margin-top:0">📚 One table at a time</h2>
+  <div class="tgrid">${tb}</div>
+  <div class="note">💡 <b>Good news:</b> you already know a lot! 7 × 3 is the same as 3 × 7. There are only <b>15 new facts</b> in tables 6 to 10.</div>
+  <h2>🎮 More games</h2>
+  <div class="mix">
+   <button class="mbtn" style="background:${PURPLE}" onclick="chartPage()"><span class="ic">📖</span><span class="t">See the tables<small>Read them and learn before you play</small></span></button>
+   <button class="mbtn" style="background:${TEAL}" onclick="divPage()"><span class="ic">÷</span><span class="t">Division<small>56 ÷ 7 = ?  Use the times table backwards</small></span><span class="stars">★ ${bestStars([6,7,8,9,10,'m'].map(n=>'d'+n))}</span></button>
+   <button class="mbtn" style="background:${ORANGE}" onclick="pairPage()"><span class="ic">🔀</span><span class="t">Mix two tables<small>Pick any two tables and mix them</small></span></button>
+   <button class="mbtn" style="background:${PINK}" onclick="allPage()"><span class="ic">🌈</span><span class="t">Mix all tables<small>Everything together, like the real test</small></span><span class="stars">★ ${bestStars(['a1','a2','a3'])}</span></button>
+   <button class="mbtn" style="background:${BLUE}" onclick="mapPage()"><span class="ic">🗺️</span><span class="t">My facts map<small>See which facts you know now</small></span></button>
+  </div>
+ </div>
+ <p class="sub" style="margin-top:16px"><a href="index.html" style="color:var(--muted)">← All games</a></p>`;
+ scrollTo(0,0);}
+function topBar(title,back){return `<div class="top"><button class="back" onclick="${back}">← Back</button><div class="ttl">${title}</div><div class="sp"></div></div>`}
+// ---------- table page ----------
+function tablePage(n){
+ const L=[[1,'In order',`${n}×1, ${n}×2 … ${n}×10, with help`],[2,'Shuffled','All facts mixed and turned around'],[3,'Missing number',`${n} × ? = ${n*8}`],[4,'Speed round','How many in 60 seconds?']];
+ app.innerHTML=topBar(`${n} times table`,'home()')+`<div class="card">
+ <button class="big" style="background:${COL[n]};margin:0 0 14px" onclick="learn(${n})">📖 See the ${n} times table first</button>
+ <div class="levels">${L.map(([l,t,s])=>`<button class="lvl" onclick="startTable(${n},${l})"><span class="n" style="background:${COL[n]}">${l}</span><span class="t">${t}<small>${s}</small></span><span class="stars">${starStr(S.stars[`t${n}l${l}`])}</span></button>`).join('')}</div>
+ <div class="note">⭐ Play the levels in order. Wrong answers come back again until you know them.</div></div>`;
+ scrollTo(0,0);}
+function tableRows(n,opts={}){
+ return [1,2,3,4,5,6,7,8,9,10].map(k=>{const isNew=k>=6&&n>=6;const tag=opts.tags?(isNew?'<span class="tag nw">NEW ⭐</span>':'<span class="tag k">you know it ✓</span>'):'';
+  return `<button class="row ${isNew&&opts.tags?'new':''}" style="${isNew&&opts.tags?'color:'+COL[n]:''}" onclick="this.classList.toggle('shown')"><span class="eq" style="color:var(--ink)">${n} × ${k} =</span><span class="ans" style="color:${COL[n]}">${n*k}</span>${tag}</button>`}).join('');}
+function learn(n){
+ const T=TRICKS[n];
+ app.innerHTML=topBar(`Learn the ${n}s`,`tablePage(${n})`)+`<div class="card">
+ <div class="tog"><button id="tShow" class="on" style="background:${COL[n]}" onclick="cover(false,${n})">👀 Show answers</button><button id="tHide" onclick="cover(true,${n})">🙈 Cover answers</button></div>
+ <div class="rows" id="rows">${tableRows(n,{tags:true})}</div>
+ <p style="color:var(--muted);font-size:15px;margin:8px 4px 0">Cover the answers, say each one out loud, then tap the row to check.</p>
+ <div class="trick" style="color:var(--ink)"><h3 style="color:${COL[n]}">✨ Trick: ${T[0]}</h3>${T[1]}<br>${T[2]}</div>
+ <div class="trick" style="background:#fff7fb"><h3 style="color:${COL[n]}">🎵 Count by ${n}s</h3><div class="count" style="color:${COL[n]}">${[1,2,3,4,5,6,7,8,9,10].map(k=>`<span>${n*k}</span>`).join('')}</div></div>
+ <button class="big" style="background:${COL[n]}" onclick="startTable(${n},1)">I'm ready — Level 1 ▶</button></div>`;
+ scrollTo(0,0);}
+function cover(h,n){$('rows').classList.toggle('hidden',h);$('rows').querySelectorAll('.row').forEach(r=>r.classList.remove('shown'));
+ $('tShow').className=h?'':'on';$('tHide').className=h?'on':'';$('tShow').style.background=h?'':COL[n];$('tHide').style.background=h?COL[n]:'';}
+function chartPage(){
+ app.innerHTML=topBar('See the tables','home()')+`<div class="card">
+ <div class="tgrid" style="margin-bottom:12px">${[6,7,8,9,10].map(n=>`<button class="tbtn" style="background:${COL[n]};padding:10px 4px" onclick="learn(${n})"><span class="x">${n}×</span><span class="lbl">learn</span></button>`).join('')}</div>
+ <div class="map" id="cg"></div>
+ <p style="color:var(--muted);font-size:15px;margin:8px 4px 0">Find a number on the left and one on top — the answer is where they meet. The coloured part is new.</p></div>`;
+ let h='<div class="h">×</div>'; for(let c=1;c<=10;c++)h+=`<div class="h">${c}</div>`;
+ for(let r=1;r<=10;r++){h+=`<div class="h">${r}</div>`;for(let c=1;c<=10;c++){const nw=r>=6&&c>=6;h+=`<div style="background:${nw?COL[Math.max(r,c)]+'26':'#f6f4fb'};color:${nw?COL[Math.max(r,c)]:'var(--ink)'}">${r*c}</div>`}}
+ $('cg').innerHTML=h; scrollTo(0,0);}
+// ---------- division / pairs / all ----------
+function divPage(){
+ const L=[6,7,8,9,10].map(n=>[n,`÷ ${n}`,`${n*7} ÷ ${n} = ?`,COL[n]]).concat([['m','Mix ÷ 6 to 10','All division facts mixed',RED]]);
+ app.innerHTML=topBar('Division ÷','home()')+`<div class="card">
+ <div class="note" style="margin:0 0 12px">💡 Division is the times table backwards: <b>56 ÷ 7 = ?</b> → think <b>7 × ? = 56</b> → 8</div>
+ <div class="levels">${L.map(([k,t,s,c],i)=>`<button class="lvl" onclick="startDiv('${k}')"><span class="n" style="background:${c}">${i+1}</span><span class="t">${t}<small>${s}</small></span><span class="stars">${starStr(S.stars['d'+k])}</span></button>`).join('')}</div></div>`;
+ scrollTo(0,0);}
+let pick=[];
+function pairPage(){
+ const sug=[[6,7],[7,8],[8,9],[9,10],[6,8],[7,9],[6,9],[8,10]];
+ app.innerHTML=topBar('Mix two tables','home()')+`<div class="card">
+ <div style="font-size:18px;font-weight:700;margin-bottom:8px">Pick two tables:</div>
+ <div class="chips" id="chips"></div>
+ <button class="big" id="pgo" style="background:${ORANGE}" onclick="startPair()">Start ▶</button>
+ <h2>Quick picks</h2>
+ <div class="levels">${sug.map(([a,b])=>`<button class="lvl" onclick="pick=[${a},${b}];startPair()"><span class="n" style="background:${COL[a]}">${a}</span><span class="n" style="background:${COL[b]};margin-left:-8px">${b}</span><span class="t">${a} and ${b}</span><span class="stars">${starStr(S.stars[`p${a}-${b}`])}</span></button>`).join('')}</div></div>`;
+ drawChips(); scrollTo(0,0);}
+function drawChips(){
+ $('chips').innerHTML=[2,3,4,5,6,7,8,9,10].concat([]).map(n=>`<button class="chip ${pick.includes(n)?'on':''}" style="${pick.includes(n)?'background:'+COL[n]:''}" onclick="tapChip(${n})">${n}</button>`).join('');
+ $('pgo').style.opacity=pick.length===2?1:.45; $('pgo').textContent=pick.length===2?`Start ${pick[0]} and ${pick[1]} ▶`:'Pick two tables';}
+function tapChip(n){if(pick.includes(n))pick=pick.filter(x=>x!==n);else{pick.push(n);if(pick.length>2)pick.shift()}drawChips();}
+function allPage(){
+ const L=[['a1','All of 6 to 10','20 questions, all mixed',PINK],['a2','All of 0 to 10','20 questions from every table',PURPLE],['a3','My tricky facts','The facts you got wrong before',RED]];
+ app.innerHTML=topBar('Mix all tables','home()')+`<div class="card"><div class="levels">${L.map(([k,t,s,c],i)=>`<button class="lvl" onclick="startAll('${k}')"><span class="n" style="background:${c}">${i+1}</span><span class="t">${t}<small>${s}</small></span><span class="stars">${starStr(S.stars[k])}</span></button>`).join('')}</div></div>`;
+ scrollTo(0,0);}
+function mapPage(){
+ const cl=f=>!f?['#f1eef7','#b9b2cc']:f.s>=3?['#1f9d55','#fff']:f.s===2?['#7fd3a0','#0f4d2a']:f.s===1?['#ffe08a','#6b4a00']:['#ffb3b3','#8a1c1c'];
+ let h='<div class="h">×</div>';for(let c=1;c<=10;c++)h+=`<div class="h">${c}</div>`;
+ for(let r=1;r<=10;r++){h+=`<div class="h">${r}</div>`;for(let c=1;c<=10;c++){const [bg,fg]=cl(S.facts[fk(r,c)]);h+=`<div style="background:${bg};color:${fg}">${r*c}</div>`}}
+ const known=Object.entries(S.facts).filter(([k,f])=>{const [a,b]=k.split('x').map(Number);return a>=1&&b>=6&&f.s>=2}).length;
+ app.innerHTML=topBar('My facts map','home()')+`<div class="card">
+ <div style="font-size:19px;font-weight:700;margin-bottom:8px">Facts with 6 to 10 you know well: <span style="color:var(--good)">${known}</span> / 40</div>
+ <div class="map">${h}</div>
+ <div class="legend"><span><i style="background:#1f9d55"></i>I know it!</span><span><i style="background:#7fd3a0"></i>Almost</span><span><i style="background:#ffe08a"></i>Learning</span><span><i style="background:#ffb3b3"></i>Tricky</span><span><i style="background:#f1eef7"></i>Not played yet</span></div></div>`;
+ scrollTo(0,0);}
+// ---------- sessions ----------
+let G=null;
+function startTable(n,l){
+ const ks=[1,2,3,4,5,6,7,8,9,10]; let qs;
+ if(l===1)qs=ks.map(k=>mul(n,k));
+ else if(l===2)qs=shuffle(ks.map(k=>mul(n,k,Math.random()<.5)).concat(ks.filter(k=>k>=6).map(k=>mul(n,k,true))));
+ else if(l===3)qs=shuffle(ks.filter(k=>k>=2).map(k=>miss(n,k)).concat([miss(n,rnd([6,7,8,9]))]));
+ else qs=[];
+ G={key:`t${n}l${l}`,title:`${n}s · Level ${l}`,color:COL[n],q:qs,i:0,miss:new Set(),wrong:[],peekT:n,ladder:l===1,speed:l===4,n,back:`tablePage(${n})`,next:l<4?()=>startTable(n,l+1):null};
+ if(G.speed){G.gen=()=>{const k=rnd([2,3,4,5,6,7,8,9,10,6,7,8,9]);return Math.random()<.25?miss(n,k):mul(n,k,Math.random()<.5)};G.q=[G.gen()];G.score=0;G.end=Date.now()+60000;}
+ play();}
+function startDiv(k){
+ let qs; if(k==='m'){qs=[];[6,7,8,9,10].forEach(n=>qs.push(...shuffle([2,3,4,5,6,7,8,9,10]).slice(0,3).map(b=>dv(n,b))));qs=shuffle(qs);}
+ else{const n=+k;qs=shuffle([1,2,3,4,5,6,7,8,9,10].map(b=>dv(n,b)));}
+ G={key:'d'+k,title:k==='m'?'Division mix':`Division ÷ ${k}`,color:k==='m'?RED:COL[k],q:qs,i:0,miss:new Set(),wrong:[],peekT:k==='m'?null:+k,back:'divPage()'};play();}
+function startPair(){
+ if(pick.length!==2)return; const [a,b]=pick.slice().sort((x,y)=>x-y); const qs=[];
+ [a,b].forEach(n=>{shuffle([2,3,4,5,6,7,8,9,10]).slice(0,7).forEach(k=>qs.push(mul(n,k,Math.random()<.4)));qs.push(miss(n,rnd([6,7,8,9])))});
+ G={key:`p${a}-${b}`,title:`${a} and ${b} mixed`,color:ORANGE,q:shuffle(qs),i:0,miss:new Set(),wrong:[],peekT:null,back:'pairPage()'};play();}
+function startAll(k){
+ let qs=[];
+ if(k==='a1'){const pool=[];for(let x=6;x<=10;x++)for(let y=2;y<=10;y++)pool.push([x,y]);qs=shuffle(pool).slice(0,17).map(([x,y])=>mul(x,y,Math.random()<.5)).concat([miss(rnd([6,7,8,9]),rnd([6,7,8,9])),miss(rnd([6,7,8]),rnd([3,4,7,9])),dv(rnd([6,7,8,9]),rnd([6,7,8,9]))]);}
+ else if(k==='a2'){const pool=[];for(let x=0;x<=10;x++)for(let y=1;y<=10;y++)pool.push([x,y]);const hard=pool.filter(([x,y])=>x>=6&&y>=3),easy=pool.filter(([x,y])=>x<6||y<3);
+  qs=shuffle(hard).slice(0,12).concat(shuffle(easy).slice(0,8)).map(([x,y])=>mul(x,y,Math.random()<.5));}
+ else{let weak=Object.entries(S.facts).filter(([kk,f])=>f.s<2).map(([kk])=>kk.split('x').map(Number)).filter(([x,y])=>y>=6);
+  if(weak.length<5){const nw=[];for(let x=6;x<=10;x++)for(let y=x;y<=10;y++)nw.push([x,y]);weak=weak.concat(shuffle(nw).slice(0,8-weak.length))}
+  while(qs.length<15)shuffle(weak).forEach(([x,y])=>{if(qs.length<15)qs.push(Math.random()<.2?dv(y,x):mul(y,x,Math.random()<.5))});}
+ G={key:k,title:{a1:'All of 6 to 10',a2:'All of 0 to 10',a3:'My tricky facts'}[k],color:{a1:PINK,a2:PURPLE,a3:RED}[k],q:shuffle(qs),i:0,miss:new Set(),wrong:[],peekT:null,back:'allPage()'};play();}
+let typed='',locked=false,retype=false,used=false,tick=null;
+function play(){typed='';locked=false;retype=false;used=false;render();}
+function cur(){return G.q[G.i]}
+function render(){
+ const q=cur(), done=G.speed?0:G.i, total=G.speed?0:G.q.length;
+ const pct=G.speed?Math.max(0,(G.end-Date.now())/600):done/total*100;
+ const lad=G.ladder?`<div class="ladder">${G.q.slice(0,G.i).map(x=>`<span style="color:${G.color}">${x.a*x.b}</span>`).join('')}</div>`:'';
+ app.innerHTML=topBar(G.title,`quit()`)+`<div class="card">
+ <div class="qinfo"><span>${G.speed?`Score: <b style="color:${G.color}">${G.score}</b>`:`Question ${Math.min(done+1,total)} of ${total}`}</span>${G.speed?`<span class="timer" id="tm" style="color:${G.color}"></span>`:`<span>${G.miss.size?'🔁 '+G.miss.size+' to practise':'✨'}</span>`}</div>
+ <div class="bar"><i id="bar" style="width:${pct}%;background:${G.color}"></i></div>${lad}
+ <div class="q" id="q" style="color:${G.color}"><span style="color:var(--ink)">${qText(q)}</span></div>
+ <div class="fb" id="fb"></div>
+ <div class="pad">${[1,2,3,4,5,6,7,8,9].map(d=>`<button class="key" onclick="key('${d}')">${d}</button>`).join('')}
+ <button class="key" onclick="key('del')">⌫</button><button class="key" onclick="key('0')">0</button><button class="key go" style="background:${G.color};box-shadow:0 4px 0 ${G.color}88" onclick="key('ok')">✓</button></div>
+ <div class="tools"><button onclick="showHint()">💡 Hint</button>${G.speed?'':`<button onclick="peek()">👀 See table</button>`}</div></div>`;
+ drawBox();
+ if(G.speed){clearInterval(tick);const upd=()=>{const s=Math.max(0,Math.ceil((G.end-Date.now())/1000));if(!$('tm'))return clearInterval(tick);$('tm').textContent='⏱ '+s;$('bar').style.width=(s/60*100)+'%';if(s<=0){clearInterval(tick);finish()}};upd();tick=setInterval(upd,250);}
+}
+function drawBox(){const b=$('ansbox');if(b)b.innerHTML=typed||'&nbsp;';}
+function key(k){if(locked)return;
+ if(k==='del'){typed=typed.slice(0,-1);drawBox();return}
+ if(k==='ok'){if(typed!=='')check();return}
+ if(typed.length<3){typed=(typed==='0'?'':typed)+k;drawBox();}}
+document.addEventListener('keydown',e=>{if(!G||!$('ansbox'))return;if(/^[0-9]$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('del');else if(e.key==='Enter')key('ok');});
+function check(){
+ const q=cur(),ans=qAns(q),ok=+typed===ans,fb=$('fb');
+ if(retype){ if(ok){locked=true;fb.className='fb ok';fb.innerHTML='Good! Remember it 💪';setTimeout(next,800)} else {typed='';drawBox();$('q').classList.remove('shake');void $('q').offsetWidth;$('q').classList.add('shake')} return;}
+ if(ok){
+  if(!used&&!q.rep)rec(q.fa,q.fb,true);
+  if(used&&!G.speed&&!q.rep&&!G.ladder)G.miss.add(G.i+':'+q.a+'x'+q.b);
+  locked=true;fb.className='fb ok';fb.innerHTML=rnd(['Great! 🎉','Yes! ⭐','Super! 🌟','Well done! 👏','Correct! 💜']);
+  $('ansbox').style.color='var(--good)';$('q').classList.add('pop');
+  if(G.speed)G.score++;
+  setTimeout(next,G.speed?350:700);
+ }else{
+  rec(q.fa,q.fb,false);
+  if(!q.rep){G.miss.add(G.i+':'+q.a+'x'+q.b);G.wrong.push(q)}
+  fb.className='fb no';fb.innerHTML=`<span class="fact">${qFact(q)}</span>Type the answer to remember it`;
+  $('q').classList.add('shake');typed='';drawBox();retype=true;
+  if(!G.speed){const c1=Object.assign({},q,{rep:true});const c2=Object.assign({},q,{rep:true});
+   G.q.splice(Math.min(G.q.length,G.i+3),0,c1);G.q.push(c2);}
+ }}
+function next(){
+ if(G.speed){if(Date.now()>=G.end)return finish();G.q.push(G.gen());G.i++;typed='';locked=false;retype=false;used=false;render();return}
+ G.i++; if(G.i>=G.q.length)return finish(); typed='';locked=false;retype=false;used=false;render();}
+function showHint(){const q=cur();used=true;$('fb').className='fb';$('fb').innerHTML='💡 '+hintFor(q);}
+function peek(){const q=cur();used=true;const n=G.peekT||(q.t==='div'?q.a:Math.max(q.a,q.b)>=6?Math.max(q.a,q.b):Math.max(q.a,q.b));
+ const o=document.createElement('div');o.className='overlay';o.onclick=()=>o.remove();
+ o.innerHTML=`<div class="card"><div style="font-size:22px;font-weight:800;text-align:center;color:${COL[n]};margin-bottom:8px">${n} times table</div><div class="rows">${tableRows(n)}</div><button class="big" style="background:${COL[n]}">Close</button></div>`;
+ document.body.appendChild(o);}
+function quit(){clearInterval(tick);const b=G.back;G=null;save();new Function(b)();}
+function finish(){
+ clearInterval(tick);let st,msg;
+ if(G.speed){st=G.score>=15?3:G.score>=10?2:G.score>=5?1:0;msg=`You got ${G.score} in 60 seconds!`;}
+ else{const m=G.miss.size;st=m<=1?3:m<=3?2:1;msg=m===0?'Perfect! No mistakes!':`Finished! ${m} to practise more.`;}
+ if(st>(S.stars[G.key]||0))S.stars[G.key]=st; save();
+ const uniq=[];G.wrong.forEach(q=>{const t=qFact(q).replace(/<small.*<\/small>/,'');if(!uniq.includes(t))uniq.push(t)});
+ const g=G; G.done=true;
+ app.innerHTML=topBar(g.title,g.back)+`<div class="card res">
+ <div class="bigstars" style="color:#f5b301">${starStr(st)}</div>
+ <div class="msg" style="color:${g.color}">${st===3?'Amazing, Sila! 🏆':st===2?'Great job, Sila! 🌟':st===1?'Good try, Sila! 💪':'Keep going, Sila! 💪'}</div>
+ <div style="font-size:19px;color:var(--muted)">${msg}</div>
+ ${uniq.length?`<div style="font-size:18px;font-weight:700;margin-top:12px">Say these out loud 3 times:</div><ul>${uniq.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}
+ <button class="big" style="background:${g.color}" onclick="again()">🔁 Play again</button>
+ ${g.next?`<button class="big" style="background:#2b2350" onclick="G.next()">Next level ▶</button>`:''}
+ <button class="big" style="background:#b3aac9" onclick="${g.back}">Back</button></div>`;
+ window._last=g; scrollTo(0,0);}
+function again(){const g=window._last;
+ if(g.key.startsWith('t')){const m=g.key.match(/t(\d+)l(\d)/);startTable(+m[1],+m[2])}
+ else if(g.key.startsWith('d'))startDiv(g.key.slice(1));
+ else if(g.key.startsWith('p')){pick=g.key.slice(1).split('-').map(Number);startPair()}
+ else startAll(g.key);}
+home();
+</script>
+</body>
+</html>

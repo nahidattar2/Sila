@@ -202,6 +202,7 @@ function home(){
   app.innerHTML = `
     <h1>${NAME}'s <span>Times Tables</span></h1>
     <p class="sub">Pick a table and climb from easy to division! 🚀</p>
+    <a href="times-6-10.html" style="display:block;text-decoration:none;background:#e94f8a;color:#fff;border-radius:22px;padding:14px 18px;margin:0 0 16px;font-size:21px;font-weight:800;text-align:center;box-shadow:0 6px 0 #c23a70">⭐ NEW: Learn 6, 7, 8, 9 and 10 ▶</a>
     <div class="card">
       <div class="grid">
         ${range(1,10).map(t=>{ const k="t"+t, max=SETS[k].levels.length*3;
