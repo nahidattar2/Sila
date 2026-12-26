@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="apple-touch-icon" href="icon-6-10.png">
 <link rel="icon" href="icon-6-10-512.png">
-<meta name="apple-mobile-web-app-title" content="Sila's 6–10">
+<meta name="apple-mobile-web-app-title" content="Sila's Tables">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Sila's Times Tables 6 to 10</title>
+<title>Sila's Times Tables</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fff7ec;--ink:#2b2350;--muted:#6f6990;--card:#fff;--soft:#f4f0ff;
@@ -110,9 +110,14 @@ button{font:inherit;cursor:pointer}
 <body>
 <div class="wrap" id="app"></div>
 <script>
-const COL={0:'#5b6b8c',1:'#13a594',2:'#2f6fe0',3:'#6c3fe0',4:'#d94b86',5:'#d98a10',6:'#13a594',7:'#7c4dff',8:'#e94f8a',9:'#e98a10',10:'#2f6fe0'};
+const COL={0:'#5b6b8c',1:'#4b5d8a',2:'#0e8fb3',3:'#6c3fe0',4:'#d94b86',5:'#d98a10',6:'#13a594',7:'#7c4dff',8:'#e94f8a',9:'#e98a10',10:'#2f6fe0'};
 const PINK='#e94f8a', PURPLE='#7c4dff', TEAL='#13a594', ORANGE='#e98a10', BLUE='#2f6fe0', RED='#d6453d';
 const TRICKS={
+ 1:["The easy one","Any number × 1 stays the same: 1 × 8 = <b>8</b>.","And any number × 0 is always <b>0</b>."],
+ 2:["Double it","2 × 7 = 7 + 7 = <b>14</b>.","All the answers are even: 2, 4, 6, 8, 10 …"],
+ 3:["2 and 1 more","3 × is 2 × plus one more group: 3 × 7 = 14 + 7 = <b>21</b>.","Count by 3s: 3, 6, 9, 12, 15, 18, 21, 24, 27, 30."],
+ 4:["Double, double","4 × 6: 6 → 12 → <b>24</b>.","All the answers are even."],
+ 5:["Ends in 5 or 0","5 × 7 = 3<b>5</b>, 5 × 8 = 4<b>0</b>.","5 × is half of 10 ×: 5 × 8 = half of 80 = <b>40</b>."],
  6:["5 and 1 more","6 × is 5 × plus one more group.<br>6 × 7 = 35 + 7 = <b>42</b>","Even numbers keep their last digit: 6 × 4 = 2<b>4</b>, 6 × 6 = 3<b>6</b>, 6 × 8 = 4<b>8</b>."],
  7:["Only 4 new facts!","You already know 7 × 1 to 7 × 6 by turning them around (6 × 7 = 42).","Remember <b>5, 6, 7, 8</b> → 56 = 7 × 8.<br>New: 7 × 7 = 49, 7 × 8 = 56, 7 × 9 = 63, 7 × 10 = 70."],
  8:["Double, double, double","8 × 6: 6 → 12 → 24 → <b>48</b>.","The answers end in 8, 6, 4, 2, 0 … again and again."],
@@ -149,6 +154,9 @@ function hintFor(q){
  if(q.t==='miss1')return `Count by ${q.a}s until you reach ${q.a*q.b}`;
  if(q.t==='miss2')return `Count by ${q.b}s until you reach ${q.a*q.b}`;
  const big=Math.max(q.a,q.b), small=Math.min(q.a,q.b);
+ if(small===0)return 'Anything × 0 = 0';
+ if(small===1)return 'Any number × 1 stays the same';
+ if(small===2)return `Double it: ${big} + ${big}`;
  if(small===10||big===10)return 'Put a 0 at the end!';
  if(big===9||small===9){const o=big===9?small:big;return `9 × ${o}: tens digit is ${o-1}, digits add to 9`}
  if(small===6||big===6){const o=small===6?big:small;return `5 × ${o} = ${5*o}, then add ${o}`}
@@ -156,21 +164,21 @@ function hintFor(q){
  return `Count by ${big}s, ${small} times`;}
 // ---------- home ----------
 function home(){
- const tb=[6,7,8,9,10].map(n=>{const st=bestStars([1,2,3,4].map(l=>`t${n}l${l}`));
+ const tb=[1,2,3,4,5,6,7,8,9,10].map(n=>{const st=bestStars([1,2,3,4].map(l=>`t${n}l${l}`));
    return `<button class="tbtn" style="background:${COL[n]};box-shadow:0 5px 0 ${COL[n]}99" onclick="tablePage(${n})">
    <span class="x">${n}×</span><span class="lbl">times table</span><span class="st">★ ${st}/12</span></button>`}).join('');
  app.innerHTML=`<h1>Sila's <span>Times Tables</span></h1>
- <p class="sub">6, 7, 8, 9 and 10 — learn them, then play! 🚀</p>
+ <p class="sub">All the times tables 1 to 10 — learn them, then play! 🚀</p>
  <div class="card">
   <h2 style="margin-top:0">📚 One table at a time</h2>
   <div class="tgrid">${tb}</div>
-  <div class="note">💡 <b>Good news:</b> you already know a lot! 7 × 3 is the same as 3 × 7. There are only <b>15 new facts</b> in tables 6 to 10.</div>
+  <div class="note">💡 <b>Good news:</b> 7 × 3 is the same as 3 × 7! If you know tables 1 to 5, there are only <b>15 new facts</b> in tables 6 to 10. Start with 6, 7, 8, 9 and 10.</div>
   <h2>🎮 More games</h2>
   <div class="mix">
    <button class="mbtn" style="background:${PURPLE}" onclick="chartPage()"><span class="ic">📖</span><span class="t">See the tables<small>Read them and learn before you play</small></span></button>
-   <button class="mbtn" style="background:${TEAL}" onclick="divPage()"><span class="ic">÷</span><span class="t">Division<small>56 ÷ 7 = ?  Use the times table backwards</small></span><span class="stars">★ ${bestStars([6,7,8,9,10,'m'].map(n=>'d'+n))}</span></button>
+   <button class="mbtn" style="background:${TEAL}" onclick="divPage()"><span class="ic">÷</span><span class="t">Division<small>56 ÷ 7 = ?  Use the times table backwards</small></span><span class="stars">★ ${bestStars([2,3,4,5,6,7,8,9,10,'m'].map(n=>'d'+n))}</span></button>
    <button class="mbtn" style="background:${ORANGE}" onclick="pairPage()"><span class="ic">🔀</span><span class="t">Mix two tables<small>Pick any two tables and mix them</small></span></button>
-   <button class="mbtn" style="background:${PINK}" onclick="allPage()"><span class="ic">🌈</span><span class="t">Mix all tables<small>Everything together, like the real test</small></span><span class="stars">★ ${bestStars(['a1','a2','a3'])}</span></button>
+   <button class="mbtn" style="background:${PINK}" onclick="allPage()"><span class="ic">🌈</span><span class="t">Mix all tables<small>Everything together, like the real test</small></span><span class="stars">★ ${bestStars(['a0','a1','a2','a3'])}</span></button>
    <button class="mbtn" style="background:${BLUE}" onclick="mapPage()"><span class="ic">🗺️</span><span class="t">My facts map<small>See which facts you know now</small></span></button>
   </div>
  </div>
@@ -186,8 +194,8 @@ function tablePage(n){
  <div class="note">⭐ Play the levels in order. Wrong answers come back again until you know them.</div></div>`;
  scrollTo(0,0);}
 function tableRows(n,opts={}){
- return [1,2,3,4,5,6,7,8,9,10].map(k=>{const isNew=k>=6&&n>=6;const tag=opts.tags?(isNew?'<span class="tag nw">NEW ⭐</span>':'<span class="tag k">you know it ✓</span>'):'';
-  return `<button class="row ${isNew&&opts.tags?'new':''}" style="${isNew&&opts.tags?'color:'+COL[n]:''}" onclick="this.classList.toggle('shown')"><span class="eq" style="color:var(--ink)">${n} × ${k} =</span><span class="ans" style="color:${COL[n]}">${n*k}</span>${tag}</button>`}).join('');}
+ return [1,2,3,4,5,6,7,8,9,10].map(k=>{const isNew=k>=6&&n>=6;const tg=opts.tags&&n>=6;const tag=tg?(isNew?'<span class="tag nw">NEW ⭐</span>':'<span class="tag k">you know it ✓</span>'):'';
+  return `<button class="row ${isNew&&tg?'new':''}" style="${isNew&&tg?'color:'+COL[n]:''}" onclick="this.classList.toggle('shown')"><span class="eq" style="color:var(--ink)">${n} × ${k} =</span><span class="ans" style="color:${COL[n]}">${n*k}</span>${tag}</button>`}).join('');}
 function learn(n){
  const T=TRICKS[n];
  app.innerHTML=topBar(`Learn the ${n}s`,`tablePage(${n})`)+`<div class="card">
@@ -202,7 +210,7 @@ function cover(h,n){$('rows').classList.toggle('hidden',h);$('rows').querySelect
  $('tShow').className=h?'':'on';$('tHide').className=h?'on':'';$('tShow').style.background=h?'':COL[n];$('tHide').style.background=h?COL[n]:'';}
 function chartPage(){
  app.innerHTML=topBar('See the tables','home()')+`<div class="card">
- <div class="tgrid" style="margin-bottom:12px">${[6,7,8,9,10].map(n=>`<button class="tbtn" style="background:${COL[n]};padding:10px 4px" onclick="learn(${n})"><span class="x">${n}×</span><span class="lbl">learn</span></button>`).join('')}</div>
+ <div class="tgrid" style="margin-bottom:12px">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button class="tbtn" style="background:${COL[n]};padding:10px 4px" onclick="learn(${n})"><span class="x">${n}×</span><span class="lbl">learn</span></button>`).join('')}</div>
  <div class="map" id="cg"></div>
  <p style="color:var(--muted);font-size:15px;margin:8px 4px 0">Find a number on the left and one on top — the answer is where they meet. The coloured part is new.</p></div>`;
  let h='<div class="h">×</div>'; for(let c=1;c<=10;c++)h+=`<div class="h">${c}</div>`;
@@ -210,7 +218,7 @@ function chartPage(){
  $('cg').innerHTML=h; scrollTo(0,0);}
 // ---------- division / pairs / all ----------
 function divPage(){
- const L=[6,7,8,9,10].map(n=>[n,`÷ ${n}`,`${n*7} ÷ ${n} = ?`,COL[n]]).concat([['m','Mix ÷ 6 to 10','All division facts mixed',RED]]);
+ const L=[2,3,4,5,6,7,8,9,10].map(n=>[n,`÷ ${n}`,`${n*7} ÷ ${n} = ?`,COL[n]]).concat([['m','Mix ÷ 2 to 10','All division facts mixed',RED]]);
  app.innerHTML=topBar('Division ÷','home()')+`<div class="card">
  <div class="note" style="margin:0 0 12px">💡 Division is the times table backwards: <b>56 ÷ 7 = ?</b> → think <b>7 × ? = 56</b> → 8</div>
  <div class="levels">${L.map(([k,t,s,c],i)=>`<button class="lvl" onclick="startDiv('${k}')"><span class="n" style="background:${c}">${i+1}</span><span class="t">${t}<small>${s}</small></span><span class="stars">${starStr(S.stars['d'+k])}</span></button>`).join('')}</div></div>`;
@@ -230,7 +238,7 @@ function drawChips(){
  $('pgo').style.opacity=pick.length===2?1:.45; $('pgo').textContent=pick.length===2?`Start ${pick[0]} and ${pick[1]} ▶`:'Pick two tables';}
 function tapChip(n){if(pick.includes(n))pick=pick.filter(x=>x!==n);else{pick.push(n);if(pick.length>2)pick.shift()}drawChips();}
 function allPage(){
- const L=[['a1','All of 6 to 10','20 questions, all mixed',PINK],['a2','All of 0 to 10','20 questions from every table',PURPLE],['a3','My tricky facts','The facts you got wrong before',RED]];
+ const L=[['a0','All of 1 to 5','20 questions, all mixed',TEAL],['a1','All of 6 to 10','20 questions, all mixed',PINK],['a2','All of 0 to 10','20 questions from every table',PURPLE],['a3','My tricky facts','The facts you got wrong before',RED]];
  app.innerHTML=topBar('Mix all tables','home()')+`<div class="card"><div class="levels">${L.map(([k,t,s,c],i)=>`<button class="lvl" onclick="startAll('${k}')"><span class="n" style="background:${c}">${i+1}</span><span class="t">${t}<small>${s}</small></span><span class="stars">${starStr(S.stars[k])}</span></button>`).join('')}</div></div>`;
  scrollTo(0,0);}
 function mapPage(){
@@ -255,7 +263,7 @@ function startTable(n,l){
  if(G.speed){G.gen=()=>{const k=rnd([2,3,4,5,6,7,8,9,10,6,7,8,9]);return Math.random()<.25?miss(n,k):mul(n,k,Math.random()<.5)};G.q=[G.gen()];G.score=0;G.end=Date.now()+60000;}
  play();}
 function startDiv(k){
- let qs; if(k==='m'){qs=[];[6,7,8,9,10].forEach(n=>qs.push(...shuffle([2,3,4,5,6,7,8,9,10]).slice(0,3).map(b=>dv(n,b))));qs=shuffle(qs);}
+ let qs; if(k==='m'){qs=[];[2,3,4,5,6,7,8,9,10].forEach(n=>qs.push(...shuffle([2,3,4,5,6,7,8,9,10]).slice(0,2).map(b=>dv(n,b))));qs=shuffle(qs).slice(0,16);}
  else{const n=+k;qs=shuffle([1,2,3,4,5,6,7,8,9,10].map(b=>dv(n,b)));}
  G={key:'d'+k,title:k==='m'?'Division mix':`Division ÷ ${k}`,color:k==='m'?RED:COL[k],q:qs,i:0,miss:new Set(),wrong:[],peekT:k==='m'?null:+k,back:'divPage()'};play();}
 function startPair(){
@@ -264,13 +272,14 @@ function startPair(){
  G={key:`p${a}-${b}`,title:`${a} and ${b} mixed`,color:ORANGE,q:shuffle(qs),i:0,miss:new Set(),wrong:[],peekT:null,back:'pairPage()'};play();}
 function startAll(k){
  let qs=[];
- if(k==='a1'){const pool=[];for(let x=6;x<=10;x++)for(let y=2;y<=10;y++)pool.push([x,y]);qs=shuffle(pool).slice(0,17).map(([x,y])=>mul(x,y,Math.random()<.5)).concat([miss(rnd([6,7,8,9]),rnd([6,7,8,9])),miss(rnd([6,7,8]),rnd([3,4,7,9])),dv(rnd([6,7,8,9]),rnd([6,7,8,9]))]);}
+ if(k==='a0'){const pool=[];for(let x=1;x<=5;x++)for(let y=1;y<=10;y++)pool.push([x,y]);qs=shuffle(pool).slice(0,18).map(([x,y])=>mul(x,y,Math.random()<.5)).concat([miss(rnd([3,4,5]),rnd([6,7,8])),dv(rnd([2,3,4,5]),rnd([3,6,7,8,9]))]);}
+ else if(k==='a1'){const pool=[];for(let x=6;x<=10;x++)for(let y=2;y<=10;y++)pool.push([x,y]);qs=shuffle(pool).slice(0,17).map(([x,y])=>mul(x,y,Math.random()<.5)).concat([miss(rnd([6,7,8,9]),rnd([6,7,8,9])),miss(rnd([6,7,8]),rnd([3,4,7,9])),dv(rnd([6,7,8,9]),rnd([6,7,8,9]))]);}
  else if(k==='a2'){const pool=[];for(let x=0;x<=10;x++)for(let y=1;y<=10;y++)pool.push([x,y]);const hard=pool.filter(([x,y])=>x>=6&&y>=3),easy=pool.filter(([x,y])=>x<6||y<3);
   qs=shuffle(hard).slice(0,12).concat(shuffle(easy).slice(0,8)).map(([x,y])=>mul(x,y,Math.random()<.5));}
  else{let weak=Object.entries(S.facts).filter(([kk,f])=>f.s<2).map(([kk])=>kk.split('x').map(Number)).filter(([x,y])=>y>=6);
   if(weak.length<5){const nw=[];for(let x=6;x<=10;x++)for(let y=x;y<=10;y++)nw.push([x,y]);weak=weak.concat(shuffle(nw).slice(0,8-weak.length))}
   while(qs.length<15)shuffle(weak).forEach(([x,y])=>{if(qs.length<15)qs.push(Math.random()<.2?dv(y,x):mul(y,x,Math.random()<.5))});}
- G={key:k,title:{a1:'All of 6 to 10',a2:'All of 0 to 10',a3:'My tricky facts'}[k],color:{a1:PINK,a2:PURPLE,a3:RED}[k],q:shuffle(qs),i:0,miss:new Set(),wrong:[],peekT:null,back:'allPage()'};play();}
+ G={key:k,title:{a0:'All of 1 to 5',a1:'All of 6 to 10',a2:'All of 0 to 10',a3:'My tricky facts'}[k],color:{a0:TEAL,a1:PINK,a2:PURPLE,a3:RED}[k],q:shuffle(qs),i:0,miss:new Set(),wrong:[],peekT:null,back:'allPage()'};play();}
 let typed='',locked=false,retype=false,used=false,tick=null;
 function play(){typed='';locked=false;retype=false;used=false;render();}
 function cur(){return G.q[G.i]}
