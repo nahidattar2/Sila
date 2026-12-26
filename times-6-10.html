@@ -121,6 +121,14 @@ button{font:inherit;cursor:pointer}
 .owl{display:flex;gap:12px;align-items:flex-start;margin-top:14px}
 .owl .em{font-size:46px;line-height:1}
 .owl .bub{flex:1;background:#fff8d6;border-radius:18px;padding:10px 14px;font-size:17px;line-height:1.4;position:relative}
+.lt{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:10px}
+@media(max-width:520px){.lt{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}}
+.lr{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;border-radius:20px;padding:10px 8px;font-size:31px;font-weight:800;animation:pop .4s both}
+.lr .nb{display:inline-grid;place-items:center;min-width:48px;height:52px;border-radius:16px;background:#fff;padding:0 8px}
+.lr .op{opacity:.8}
+.lr .an{display:inline-grid;place-items:center;min-width:68px;height:58px;border-radius:18px;color:#fff;padding:0 10px;font-size:36px;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.lhead{text-align:center;border-radius:22px;color:#fff;padding:10px;margin-bottom:12px;font-size:30px;font-weight:800}
+.lhead small{display:block;font-size:16px;font-weight:600;opacity:.95}
 .tools{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
 .tools button{border:none;border-radius:14px;padding:6px 14px;font-weight:700;font-size:16px;background:#fff;color:var(--ink);box-shadow:0 3px 0 #e6dcf5}
 .timer{font-size:22px;font-weight:800}
@@ -237,7 +245,7 @@ function topBar(title,back){return `<div class="top"><button class="back" onclic
 function tablePage(n){
  const st=m=>bestStars([1,2,3,4].map(l=>`t${n}l${l}${m}`));
  app.innerHTML=topBar(`${n} times table`,'home()')+`<div class="card"><div class="three">
- <button style="background:${COL[n]}" onclick="learn(${n})"><span class="ic">🎬</span><span>Learn the table<small>Watch, count the dots and flip the cards</small></span></button>
+ <button style="background:${COL[n]}" onclick="learn(${n})"><span class="ic">🎬</span><span>Learn the table<small>See the whole table with the answers</small></span></button>
  <button style="background:#2b2350" onclick="S.mode='type';save();levelsPage(${n})"><span class="ic">✏️</span><span>Type the answer<small>Write the answer yourself</small></span><span class="stars">★ ${st('')}/12</span></button>
  <button style="background:#e94f8a" onclick="S.mode='choice';save();levelsPage(${n})"><span class="ic">🔘</span><span>Choose the answer<small>Pick 1 of 4 answers</small></span><span class="stars">★ ${st('c')}/12</span></button>
  </div><div class="note">⭐ First learn the table, then choose the answer, then type it.</div></div>`;
@@ -255,31 +263,17 @@ function tableRows(n,opts={}){
   return `<button class="row ${isNew&&tg?'new':''}" style="${isNew&&tg?'color:'+COL[n]:''}" onclick="this.classList.toggle('shown')"><span class="eq" style="color:var(--ink)">${n} × ${k} =</span><span class="ans" style="color:${COL[n]}">${n*k}</span>${tag}</button>`}).join('');}
 let LN=null;
 function learn(n){
- clearInterval(LN&&LN.t);LN={n,k:1,t:null};const T=TRICKS[n];
- app.innerHTML=topBar(`Learn the ${n}s`,`stopLearn();tablePage(${n})`)+`<div class="card">
- <div class="stage" style="background:${COL[n]}"><div class="fx" id="fx"></div><div class="gr" id="gr"></div><div class="dots" id="dots"></div>
- <div class="nav"><button onclick="step(-1)">◀</button><button id="playb" onclick="autoPlay()">▶ Play</button><button onclick="step(1)">▶</button></div>
- <div class="steps" id="steps">${[1,2,3,4,5,6,7,8,9,10].map(k=>`<i onclick="goK(${k})">${k}</i>`).join('')}</div></div>
- <h2>🃏 Flip the cards</h2>
- <div style="display:flex;gap:8px"><button class="back" style="flex:1" onclick="flipAll(true)">Show all</button><button class="back" style="flex:1" onclick="flipAll(false)">Hide all</button></div>
- <div class="fcards" style="color:${COL[n]}">${[1,2,3,4,5,6,7,8,9,10].map(k=>`<div class="fc" onclick="this.classList.toggle('flip')"><div class="in"><div class="f" style="background:${COL[n]}">${n} × ${k}</div><div class="b">${n*k}</div></div></div>`).join('')}</div>
- <p style="color:var(--muted);font-size:15px;margin:8px 4px 0">Say the answer out loud, then tap the card to check!</p>
- <div class="owl"><div class="em">🦉</div><div class="bub"><b style="color:${COL[n]}">Trick: ${T[0]}</b><br>${T[1]}<br>${T[2]}</div></div>
+ const T=TRICKS[n],c=COL[n];
+ const rows=[1,2,3,4,5,6,7,8,9,10].map((k,i)=>`<div class="lr" style="background:${c}${i%2?'1f':'33'};animation-delay:${i*70}ms"><span class="nb" style="color:${c}">${n}</span><span class="op">×</span><span class="nb">${k}</span><span class="op">=</span><span class="an" style="background:${c}">${n*k}</span></div>`).join('');
+ app.innerHTML=topBar(`Learn the ${n}s`,`tablePage(${n})`)+`<div class="card">
+ <div class="lhead" style="background:${c}">${n} times table<small>Read each line out loud 3 times ✨</small></div>
+ <div class="lt">${rows}</div>
+ <div class="owl"><div class="em">🦉</div><div class="bub"><b style="color:${c}">Trick: ${T[0]}</b><br>${T[1]}<br>${T[2]}</div></div>
  <div class="three" style="margin-top:14px">
- <button style="background:#2b2350" onclick="stopLearn();S.mode='type';save();levelsPage(${n})"><span class="ic">✏️</span><span>Type the answer</span></button>
- <button style="background:#e94f8a" onclick="stopLearn();S.mode='choice';save();levelsPage(${n})"><span class="ic">🔘</span><span>Choose the answer</span></button></div></div>`;
- drawK(); scrollTo(0,0);}
-function drawK(){if(!LN||!$('fx'))return;const {n,k}=LN,c=COL[n];
- $('fx').innerHTML=`${n} × ${k} = <b style="color:${c}">${n*k}</b>`;
- $('gr').textContent=`${k} ${k===1?'group':'groups'} of ${n}`;
- const sz=n*k>60?14:n*k>30?17:20;
- $('dots').innerHTML=Array.from({length:k},(_,r)=>`<div class="drow">${Array.from({length:n},(_,j)=>`<span class="dot" style="width:${sz}px;height:${sz}px;animation-delay:${(r*n+j)*12}ms;${r%2?'opacity:.75':''}"></span>`).join('')}</div>`).join('');
- document.querySelectorAll('#steps i').forEach((e,i)=>{e.className=i+1===k?'on':'';e.style.color=i+1===k?c:''});}
-function step(d){if(!LN)return;LN.k=Math.min(10,Math.max(1,LN.k+d));drawK();}
-function goK(k){LN.k=k;drawK();}
-function autoPlay(){if(LN.t){stopLearn();return}$('playb').textContent='⏸ Stop';LN.k=1;drawK();LN.t=setInterval(()=>{if(!$('fx')||LN.k>=10){stopLearn();return}LN.k++;drawK()},2400);}
-function stopLearn(){if(LN){clearInterval(LN.t);LN.t=null}if($('playb'))$('playb').textContent='▶ Play';}
-function flipAll(on){document.querySelectorAll('.fc').forEach(c=>c.classList.toggle('flip',on));}
+ <button style="background:#2b2350" onclick="S.mode='type';save();levelsPage(${n})"><span class="ic">✏️</span><span>Type the answer</span></button>
+ <button style="background:#e94f8a" onclick="S.mode='choice';save();levelsPage(${n})"><span class="ic">🔘</span><span>Choose the answer</span></button></div></div>`;
+ scrollTo(0,0);}
+function stopLearn(){}
 function cover(h,n){$('rows').classList.toggle('hidden',h);$('rows').querySelectorAll('.row').forEach(r=>r.classList.remove('shown'));
  $('tShow').className=h?'':'on';$('tHide').className=h?'on':'';$('tShow').style.background=h?'':COL[n];$('tHide').style.background=h?COL[n]:'';}
 function chartPage(){
