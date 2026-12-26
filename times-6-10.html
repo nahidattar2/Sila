@@ -83,10 +83,13 @@ button{font:inherit;cursor:pointer}
 .key{border:none;border-radius:18px;height:62px;font-size:30px;font-weight:800;background:#f4f0ff;color:var(--ink);box-shadow:0 4px 0 #ddd3f2;transition:transform .08s}
 .key.go{color:#fff}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:420px;margin:0 auto}
-.opt{border:3px solid #e3dcf3;border-radius:20px;height:78px;font-size:36px;font-weight:800;background:#fff;color:var(--ink);box-shadow:0 4px 0 #ddd3f2;transition:transform .08s}
+.opts{max-width:560px!important;gap:16px!important}
+.opt{border:none;border-radius:24px;height:118px;font-size:50px;font-weight:800;color:#fff;box-shadow:0 7px 0 rgba(0,0,0,.22);transition:transform .08s,opacity .2s}
+.opt:nth-child(1){background:#16a085}.opt:nth-child(2){background:#6c2bd9}.opt:nth-child(3){background:#e2528a}.opt:nth-child(4){background:#2563eb}
+.qchip{display:inline-block;color:#fff;border-radius:999px;padding:2px 16px;font-size:18px;font-weight:800;margin-top:4px}
 .opt:active{transform:translateY(3px)}
-.opt.right{background:#1f9d55;border-color:#1f9d55;color:#fff}
-.opt.wrongc{background:#ffe3e3;border-color:#e0484f;color:#b3262d}
+.opt.right{background:#1f9d55!important;outline:5px solid #b6f0cd;transform:scale(1.04)}
+.opt.wrongc{opacity:.3}
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
 .modes button{border:3px solid #e3dcf3;border-radius:18px;padding:10px 6px;font-size:18px;font-weight:800;background:#fff;color:var(--ink);line-height:1.1}
 .modes button small{display:block;font-size:13px;font-weight:600;color:var(--muted)}
@@ -196,7 +199,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 function mul(a,b,turn){return turn?{t:'mul',a:b,b:a,fa:a,fb:b}:{t:'mul',a,b,fa:a,fb:b}}
 function miss(n,k){return Math.random()<.5?{t:'miss1',a:n,b:k,fa:n,fb:k}:{t:'miss2',a:k,b:n,fa:n,fb:k}}
 function dv(n,k){return {t:'div',a:n,b:k,fa:n,fb:k}}
-function qText(q){const B='<span class="box" id="ansbox">&nbsp;</span>';
+function qText(q){const B=S.mode==='choice'?'<span id="ansbox">?</span>':'<span class="box" id="ansbox">&nbsp;</span>';
  if(q.t==='mul')return `${q.a} × ${q.b} = ${B}`;
  if(q.t==='miss1')return `${q.a} × ${B} = ${q.a*q.b}`;
  if(q.t==='miss2')return `${B} × ${q.b} = ${q.a*q.b}`;
@@ -358,7 +361,7 @@ function render(){
  app.innerHTML=topBar(G.title,`quit()`)+`<div class="card">
  <div class="qinfo"><span>${G.speed?`Score: <b style="color:${G.color}">${G.score}</b>`:`Question ${Math.min(done+1,total)} of ${total}`}</span>${G.speed?`<span class="timer" id="tm" style="color:${G.color}"></span>`:`<span>${G.miss.size?'🔁 '+G.miss.size+' to practise':'✨'}</span>`}</div>
  <div class="bar"><i id="bar" style="width:${pct}%;background:${G.color}"></i></div>${lad}
- <div class="q" id="q" style="color:${G.color}"><span style="color:var(--ink)">${qText(q)}</span></div>
+ ${G.n?`<span class="qchip" style="background:${G.color}">${['','Ones','Twos','Threes','Fours','Fives','Sixes','Sevens','Eights','Nines','Tens'][G.n]}</span>`:''}<div class="q" id="q" style="color:${G.color}"><span style="color:var(--ink)">${qText(q)}</span></div>
  <div class="fb" id="fb"></div>
  ${S.mode==='choice'?`<div class="opts">${(q.opts=q.opts||makeOpts(q)).map(v=>`<button class="opt" data-v="${v}" onclick="choose(${v})">${v}</button>`).join('')}</div>`:`<div class="pad">${[1,2,3,4,5,6,7,8,9].map(d=>`<button class="key" onclick="key('${d}')">${d}</button>`).join('')}
  <button class="key" onclick="key('del')">⌫</button><button class="key" onclick="key('0')">0</button><button class="key go" style="background:${G.color};box-shadow:0 4px 0 ${G.color}88" onclick="key('ok')">✓</button></div>`}
@@ -366,7 +369,7 @@ function render(){
  drawBox();
  if(G.speed){clearInterval(tick);const upd=()=>{const s=Math.max(0,Math.ceil((G.end-Date.now())/1000));if(!$('tm'))return clearInterval(tick);$('tm').textContent='⏱ '+s;$('bar').style.width=(s/60*100)+'%';if(s<=0){clearInterval(tick);finish()}};upd();tick=setInterval(upd,250);}
 }
-function drawBox(){const b=$('ansbox');if(b)b.innerHTML=typed||'&nbsp;';}
+function drawBox(){const b=$('ansbox');if(b&&S.mode!=='choice')b.innerHTML=typed||'&nbsp;';}
 function key(k){if(locked)return;
  if(k==='del'){typed=typed.slice(0,-1);drawBox();return}
  if(k==='ok'){if(typed!=='')check();return}
